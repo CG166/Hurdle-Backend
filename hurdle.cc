@@ -39,12 +39,12 @@ crow::json::wvalue HurdleGame::JsonFromHurdleState() {
   // See below for an example to set the "answer" key:
   // hurdle_state_json["answer"] = "titan";  // Replace this!
   // ==========================================================
-  /*hurdle_state_json["answer"] = hurdle_state_.GetSecretHurdle(); 
+  hurdle_state_json["answer"] = hurdle_state_.GetSecretHurdle(); 
   hurdle_state_json["boardColors"] = "", "", "", "", "", ""; 
   hurdle_state_json["guessedWords"] = hurdle_state_.GetGuesseVector(); 
   hurdle_state_json["gameStatus"] = "Active";
   hurdle_state_json["errorMessage"] = ""; 
-  //hurdle_state_json["letterColors"] = "titan";*/
+  //hurdle_state_json["letterColors"] = "titan";
 
   return hurdle_state_json;
 }

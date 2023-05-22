@@ -14,26 +14,36 @@ class HurdleGame {
       : hurdlewords_(words), hurdle_state_(words.GetRandomHurdle()) {}
 
   // Called by the Hurdle frontend when the user clicks "Next Hurdle".
+  //Passes General Unit test
   void NewHurdle() {
   HurdleState new_hurdle(hurdlewords_.GetRandomHurdle());
   hurdle_state_ = new_hurdle;
   }
   // Called by the Hurdle frontend when the user enters a letter.
+  //Passes General Unit test
   void LetterEntered(char key) {
-   
+   std::vector<std::string> guesses = hurdle_state_.GetGuesseVector();
+    guesses[hurdle_state_.GetGuessCount()] += key;
+   hurdle_state_.AddStringToVector(guesses[hurdle_state_.GetGuessCount()]);
   }
   // Called by the Hurdle frontend when the user submits a guess.
   void WordSubmitted() {
-   //hurdle_state_.SetGuess(hurdle_state_.GetGuesseVector().back());     *Produces Address Errormake
-   //if(hurdle_state_.GetGuess().length() != 5) {
-      //hurdle_state_json["errorMessage"] = "Too few letters"; 
-   //} else if(hurdlewords_.IsGuessValid(hurdle_state_.GetGuess())) {
-      //hurdle_state_json["errorMessage"] = "Not a valid guess"; 
-   //}
+   hurdle_state_.SetGuess(hurdle_state_.GetGuesseVector().back());
+   if(hurdle_state_.GetGuess().length() != 5) {
+    //hurdle_state_.SetErrorMessage("Too few letters");
+    hurdle_state_.TooFewLetters();
+   } else if(!hurdlewords_.IsGuessValid(hurdle_state_.GetGuess())) {
+    hurdle_state_.InputIsInvalid();
+    //hurdle_state_.SetErrorMessage("Not a valid guess"); 
+   } else {
+    hurdle_state_.HasEnoughLetters();
+    hurdle_state_.InputIsValid();
+   }
   }
   // Called by the Hurdle frontend when the presses backspace.
+  //Passes General Unit test
   void LetterDeleted() {
-    if(!hurdle_state_.GetGuesseVector().empty()) {
+   if(!hurdle_state_.GetGuesseVector().empty()) {
       hurdle_state_.GetGuesseVector().pop_back();
     }
   }

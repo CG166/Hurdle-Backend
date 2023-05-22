@@ -33,6 +33,18 @@ class HurdleState {
   std::string GetGameStatus() const {
     return game_status_;
   }
+  bool GetIsInputValid() const {
+    return input_valid;
+  }
+  bool GetHasEnoughLetters() const {
+    return enough_letters;
+  }
+  int GetGuessCount() {
+    return guess_count;
+  }
+  void AddStringToVector(const std::string& element) {
+    guesses_made[guess_count] = element;
+  }
   void SetGuess(const std::string& guess_) {
     guess = guess_;
   }
@@ -42,7 +54,21 @@ class HurdleState {
   void SetGameStatus(const std::string& status) {
     game_status_ = status;
   }
-  
+  void SetGuessCount(const int& count) {
+    guess_count = count;
+  }
+  void TooFewLetters() {
+    enough_letters = false;
+  }
+  void HasEnoughLetters() {
+    enough_letters = true;
+  }
+  void InputIsInvalid() {
+    input_valid = false;
+  }
+  void InputIsValid() {
+    input_valid = true;
+  }  
 
  private:
   //=================== YOUR CODE HERE ===================
@@ -52,11 +78,14 @@ class HurdleState {
   // point in time?
   //======================================================
   std::string secret_hurdle;
-  std::vector<std::string> guesses_made;
+  std::vector<std::string> guesses_made{""};
   std::vector<std::string> board_colors_;
   std::string guess;
   std::string error_message_;
   std::string game_status_;
+  int guess_count = 0;
+  bool enough_letters;
+  bool input_valid;
 };
 
 #endif  // HURDLESTATE_H

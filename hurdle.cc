@@ -43,7 +43,13 @@ crow::json::wvalue HurdleGame::JsonFromHurdleState() {
   hurdle_state_json["boardColors"] = hurdle_state_.GetBoardColors(); 
   hurdle_state_json["guessedWords"] = hurdle_state_.GetGuesseVector(); 
   hurdle_state_json["gameStatus"] = hurdle_state_.GetGameStatus();
-  hurdle_state_json["errorMessage"] = hurdle_state_.GetErrorMessage(); 
+  if(!hurdle_state_.GetHasEnoughLetters()) {
+   hurdle_state_json["errorMessage"] = "Too few letters";
+   hurdle_state_.HasEnoughLetters();
+  } else if (!hurdle_state_.GetIsInputValid()) {
+   hurdle_state_json["errorMessage"] = "Not a valid guess";
+   hurdle_state_.InputIsValid(); 
+  }
   //hurdle_state_json["letterColors"] = "titan";make
 
   return hurdle_state_json;

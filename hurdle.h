@@ -14,13 +14,25 @@ class HurdleGame {
       : hurdlewords_(words), hurdle_state_(words.GetRandomHurdle()) {}
 
   // Called by the Hurdle frontend when the user clicks "Next Hurdle".
-  void NewHurdle();
+  void NewHurdle() {
+  HurdleWords words("data/valid_hurdles.txt", "data/valid_guesses.txt");
+  HurdleState new_hurdle(words.GetRandomHurdle());
+  hurdlewords_ = words;
+  hurdle_state_ = new_hurdle;
+
+  }
   // Called by the Hurdle frontend when the user enters a letter.
-  void LetterEntered(char key);
+  void LetterEntered(char key) {
+    
+  }
   // Called by the Hurdle frontend when the user submits a guess.
-  void WordSubmitted();
+  void WordSubmitted() {
+   
+  }
   // Called by the Hurdle frontend when the presses backspace.
-  void LetterDeleted();
+  void LetterDeleted() {
+    hurdle_state_.GetGuesseVector().pop_back();
+  }
   // JsonFromHurdleState returns a JSON object representing the Hurdle state.
   // This is used to send the game state to the Hurdle Frontend in a readable
   // format.

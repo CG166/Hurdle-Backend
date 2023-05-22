@@ -40,11 +40,11 @@ crow::json::wvalue HurdleGame::JsonFromHurdleState() {
   // hurdle_state_json["answer"] = "titan";  // Replace this!
   // ==========================================================
   hurdle_state_json["answer"] = hurdle_state_.GetSecretHurdle(); 
-  hurdle_state_json["boardColors"] = "", "", "", "", "", ""; 
+  hurdle_state_json["boardColors"] = hurdle_state_.GetBoardColors(); 
   hurdle_state_json["guessedWords"] = hurdle_state_.GetGuesseVector(); 
-  hurdle_state_json["gameStatus"] = "Active";
-  hurdle_state_json["errorMessage"] = ""; 
-  //hurdle_state_json["letterColors"] = "titan";
+  hurdle_state_json["gameStatus"] = hurdle_state_.GetGameStatus();
+  hurdle_state_json["errorMessage"] = hurdle_state_.GetErrorMessage(); 
+  //hurdle_state_json["letterColors"] = "titan";make
 
   return hurdle_state_json;
 }

@@ -20,7 +20,7 @@ class HurdleGame {
   }
   // Called by the Hurdle frontend when the user enters a letter.
   void LetterEntered(char key) {
-   hurdle_state_.SetGuess("apple");
+   
   }
   // Called by the Hurdle frontend when the user submits a guess.
   void WordSubmitted() {

@@ -30,6 +30,11 @@ bool HurdleWords::IsGuessValid(const std::string& word) const {
   // TODO: Return true if the given `word` is considered
   // a valid guess. If the guess is invalid, return false.
   //======================================================
+  if (valid_guesses_.find(word) != valid_guesses_.end()) {
+        return true;
+     } else {
+        return false;
+     }
 }
 
 const std::string& HurdleWords::GetRandomHurdle() const {
@@ -40,4 +45,6 @@ const std::string& HurdleWords::GetRandomHurdle() const {
   // Hint: we suggest using the rand() function to
   // generate a random number.
   //======================================================
+ int rand_num = rand() % 2000;
+ return valid_hurdles_.at(rand_num);
 }

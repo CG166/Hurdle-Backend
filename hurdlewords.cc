@@ -6,7 +6,7 @@
 #include <string>
 
 HurdleWords::HurdleWords(const std::string& valid_hurdles_filename,
-                       const std::string& valid_guesses_filename) {
+                         const std::string& valid_guesses_filename) {
   // Read from the file containing all valid secret
   // hurdles, and insert them into the valid_hurdles_ vector.
   std::ifstream hurdles_file(valid_hurdles_filename);
@@ -31,10 +31,10 @@ bool HurdleWords::IsGuessValid(const std::string& word) const {
   // a valid guess. If the guess is invalid, return false.
   //======================================================
   if (valid_guesses_.find(word) != valid_guesses_.end()) {
-        return true;
-     } else {
-        return false;
-     }
+    return true;
+  } else {
+    return false;
+  }
 }
 
 const std::string& HurdleWords::GetRandomHurdle() const {
@@ -45,6 +45,6 @@ const std::string& HurdleWords::GetRandomHurdle() const {
   // Hint: we suggest using the rand() function to
   // generate a random number.
   //======================================================
- int rand_num = rand() % 2000;
- return valid_hurdles_.at(rand_num);
+  int rand_num = rand() % 2000;
+  return valid_hurdles_.at(rand_num);
 }

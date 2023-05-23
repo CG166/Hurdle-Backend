@@ -15,60 +15,28 @@ class HurdleState {
   HurdleState(const std::string& secret_hurdle_) {
     secret_hurdle = secret_hurdle_;
   }
-  std::string GetSecretHurdle() const {
-    return secret_hurdle;
-  }
-  std::vector<std::string> GetGuesseVector() const {
-    return guesses_made;
-  }
-  std::vector<std::string> GetBoardColors() const {
-    return board_colors_;
-  }
-  std::string GetGuess() const {
-    return guess;
-  }
-  std::string GetErrorMessage() const {
-    return error_message_;
-  }
-  std::string GetGameStatus() const {
-    return game_status_;
-  }
-  bool GetIsInputValid() const {
-    return input_valid;
-  }
-  bool GetHasEnoughLetters() const {
-    return enough_letters;
-  }
-  int GetGuessCount() {
-    return guess_count;
-  }
+  std::string GetSecretHurdle() const { return secret_hurdle; }
+  std::vector<std::string> GetGuesseVector() const { return guesses_made; }
+  std::vector<std::string> GetBoardColors() const { return board_colors_; }
+  std::string GetGuess() const { return guess; }
+  std::string GetErrorMessage() const { return error_message_; }
+  std::string GetGameStatus() const { return game_status_; }
+  bool GetIsInputValid() const { return input_valid; }
+  bool GetHasEnoughLetters() const { return enough_letters; }
+  int GetGuessCount() { return guess_count; }
   void AddStringToVector(const std::string& element) {
     guesses_made[guess_count] = element;
   }
-  void SetGuess(const std::string& guess_) {
-    guess = guess_;
-  }
+  void SetGuess(const std::string& guess_) { guess = guess_; }
   void SetErrorMessage(const std::string& error_message) {
     error_message_ = error_message;
   }
-  void SetGameStatus(const std::string& status) {
-    game_status_ = status;
-  }
-  void SetGuessCount(const int& count) {
-    guess_count = count;
-  }
-  void TooFewLetters() {
-    enough_letters = false;
-  }
-  void HasEnoughLetters() {
-    enough_letters = true;
-  }
-  void InputIsInvalid() {
-    input_valid = false;
-  }
-  void InputIsValid() {
-    input_valid = true;
-  }  
+  void SetGameStatus(const std::string& status) { game_status_ = status; }
+  void SetGuessCount(const int& count) { guess_count = count; }
+  void TooFewLetters() { enough_letters = false; }
+  void HasEnoughLetters() { enough_letters = true; }
+  void InputIsInvalid() { input_valid = false; }
+  void InputIsValid() { input_valid = true; }
 
  private:
   //=================== YOUR CODE HERE ===================

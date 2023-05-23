@@ -14,13 +14,8 @@
 
 crow::json::wvalue HurdleGame::JsonFromHurdleState() {
   // The JSON object to return to the Hurdle Frontend.
-  crow::json::wvalue hurdle_state_json({
-    "hurdle",
-    "colors",
-	  "guesses",
-    "status",
-    "errorMessage"
-  });
+  crow::json::wvalue hurdle_state_json(
+      {"hurdle", "colors", "guesses", "status", "errorMessage"});
 
   // ===================== YOUR CODE HERE =====================
   // Fill the hurdle_state_json with the data expected by the
@@ -39,18 +34,17 @@ crow::json::wvalue HurdleGame::JsonFromHurdleState() {
   // See below for an example to set the "answer" key:
   // hurdle_state_json["answer"] = "titan";  // Replace this!
   // ==========================================================
-  hurdle_state_json["answer"] = hurdle_state_.GetSecretHurdle(); 
-  hurdle_state_json["boardColors"] = hurdle_state_.GetBoardColors(); 
-  hurdle_state_json["guessedWords"] = hurdle_state_.GetGuesseVector(); 
+  hurdle_state_json["answer"] = hurdle_state_.GetSecretHurdle();
+  hurdle_state_json["boardColors"] = hurdle_state_.GetBoardColors();
+  hurdle_state_json["guessedWords"] = hurdle_state_.GetGuesseVector();
   hurdle_state_json["gameStatus"] = hurdle_state_.GetGameStatus();
-  if(!hurdle_state_.GetHasEnoughLetters()) {
-   hurdle_state_json["errorMessage"] = "Too few letters";
-   hurdle_state_.HasEnoughLetters();
+  if (!hurdle_state_.GetHasEnoughLetters()) {
+    hurdle_state_json["errorMessage"] = "Too few letters";
+    hurdle_state_.HasEnoughLetters();
   } else if (!hurdle_state_.GetIsInputValid()) {
-   hurdle_state_json["errorMessage"] = "Not a valid guess";
-   hurdle_state_.InputIsValid(); 
+    hurdle_state_json["errorMessage"] = "Not a valid guess";
+    hurdle_state_.InputIsValid();
   }
-  //hurdle_state_json["letterColors"] = "titan";make
 
   return hurdle_state_json;
 }

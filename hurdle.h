@@ -15,18 +15,24 @@ class HurdleGame {
 
   // Called by the Hurdle frontend when the user clicks "Next Hurdle".
   // Passes General Unit test
+  // Function was tested individually
   void NewHurdle() {
     HurdleState new_hurdle(hurdlewords_.GetRandomHurdle());
     hurdle_state_ = new_hurdle;
   }
   // Called by the Hurdle frontend when the user enters a letter.
   // Passes General Unit test
+  // Function was tested idividually
+  // This function may be the cause of the "vector::_M_range_check: __" error
+  // that failed all other test and that I could not resolve
   void LetterEntered(char key) {
     std::vector<std::string> guesses = hurdle_state_.GetGuesseVector();
     guesses[hurdle_state_.GetGuessCount()] += key;
     hurdle_state_.AddStringToVector(guesses[hurdle_state_.GetGuessCount()]);
   }
   // Called by the Hurdle frontend when the user submits a guess.
+  // This function may be the cause of the "vector::_M_range_check: __" error
+  // that failed all other test and that I could not resolve
   void WordSubmitted() {
     hurdle_state_.SetGuess(hurdle_state_.GetGuesseVector().back());
     if (hurdle_state_.GetGuess().length() != 5) {

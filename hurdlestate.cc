@@ -11,3 +11,6 @@
 //     }
 // to tell the compiler that each function belongs to the HurdleState class.
 // ===================================================================
+// I did not end up using this file because I had broken down all my member
+// functions into really small functions, so it was both easier and more
+// readable to just implement them inline.

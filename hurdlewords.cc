@@ -45,6 +45,7 @@ const std::string& HurdleWords::GetRandomHurdle() const {
   // Hint: we suggest using the rand() function to
   // generate a random number.
   //======================================================
+  // 2000 is an undershot of the number of words in the file
   int rand_num = rand() % 2000;
   return valid_hurdles_.at(rand_num);
 }
